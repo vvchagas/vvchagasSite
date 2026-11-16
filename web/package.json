@@ -9,11 +9,9 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare && prisma generate",
     "vercel-build": "nuxt prepare && prisma generate && nuxt build",
-    "db:seed": "tsx prisma/seed.ts",
-    "icons": "python3 scripts/subset-icons.py"
+    "db:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "lucide-vue-next": "^1.0.0",
     "@nuxt/a11y": "^1.0.0-alpha.1",
     "@nuxt/eslint": "^1.16.0",
     "@nuxt/fonts": "^0.14.0",
@@ -23,7 +21,6 @@
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "@prisma/client-runtime-utils": "^7.9.1",
-    "@supabase/supabase-js": "^2.112.3",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "@vueuse/motion": "^3.0.3",
@@ -38,11 +35,9 @@
     "vue-router": "^5.1.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.2",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.1.2",
     "@types/pg": "^8.21.0",
-    "autoprefixer": "^10.5.4",
     "dotenv": "^17.4.2",
     "postcss": "^8.5.25",
     "prisma": "^7.9.1",
@@ -56,6 +51,9 @@
   },
   "overrides": {
     "@vercel/analytics": {
+      "vue-router": "$vue-router"
+    },
+    "@vercel/speed-insights": {
       "vue-router": "$vue-router"
     }
   }

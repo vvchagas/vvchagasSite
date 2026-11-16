@@ -74,7 +74,7 @@ onUnmounted(() => {
                 {{ project.tag }}
               </p>
               <h2 class="mt-1 text-2xl font-black tracking-tight sm:text-3xl">{{ project.title }}
-              <span class="material-symbols-outlined ml-2">{{ project.icon }}</span>
+              <span aria-hidden="true" class="material-symbols-outlined ml-2">{{ project.icon }}</span>
               </h2>
             </div>
           </div>
@@ -119,7 +119,7 @@ onUnmounted(() => {
               @click="close"
             >
               <span>{{ t('portfolio.wantSimilar') }}</span>
-              <span class="material-symbols-outlined text-base">chat</span>
+              <span aria-hidden="true" class="material-symbols-outlined text-base">chat</span>
             </NuxtLink>
           </div>
         </div>

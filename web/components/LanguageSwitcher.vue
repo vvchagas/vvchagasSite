@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const { locale, setLocale } = useLocale();
 
-// Inativo: 50% de opacidade, sobe no hover. Ativo: opaco, com anel.
 const langBtn = (active: boolean) =>
   [
     "inline-flex size-[1.9rem] cursor-pointer items-center justify-center rounded-sm bg-transparent transition-all duration-300 hover:-translate-y-px active:scale-95",

@@ -4,17 +4,16 @@
     <SiteHeader />
 
 
-    <!-- Password modal - always shows on visit -->
     <div 
       v-if="!authenticated" 
       class="bg-blur fixed inset-0 z-50 flex items-center justify-center bg-black/60"
     >
       <form 
-        class="w-full max-w-sm rounded-md border border-border/70 bg-card p-8 shadow-2xl"
+        class="w-full max-w-sm rounded-md border bg-card p-8 shadow-2xl"
         @submit.prevent="handleLogin"
       >
         <div class="text-center">
-          <h1 class="text-2xl font-black tracking-tight text-foreground">Acesso restrito</h1>
+          <h2 class="text-2xl font-black tracking-tight text-foreground">Acesso restrito</h2>
           <p class="mt-2 text-sm text-muted">
             Digite a senha de administrador para acessar as mensagens.
           </p>
@@ -28,7 +27,7 @@
               v-model="loginUser"
               type="text"
               autocomplete="off"
-              class="mt-1 w-full rounded-md border border-border/70 bg-background/60 px-4 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
+              class="mt-1 w-full rounded-md border px-4 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
               placeholder="Usuário"
             >
           </div>
@@ -40,7 +39,7 @@
               v-model="loginPassword"
               type="password"
               autocomplete="off"
-              class="mt-1 w-full rounded-md border border-border/70 bg-background/60 px-4 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
+              class="mt-1 w-full rounded-md border px-4 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
               placeholder="Senha"
             >
           </div>
@@ -62,10 +61,9 @@
       </form>
     </div>
 
-    <!-- Main content (only after auth) -->
     <template v-if="authenticated">
       <main id="conteudo" class=" mt-10 mx-auto w-full max-w-6xl px-4 py-12 md:px-6">
-        <ScrollReveal as="section" class="rounded-md bg-card/70 p-6 shadow-sm md:p-8">
+        <ScrollReveal as="section" class="rounded-md p-6 shadow-sm md:p-8">
           <div class="flex flex-col gap-5 md:flex-row mt-10 md:items-end md:justify-between">
             <div>
               <p class="text-xs font-semibold uppercase tracking-[0.3em] text-violet-400">Mensagens</p>
@@ -76,7 +74,7 @@
               <span class="text-sm font-semibold">Filtrar por assunto</span>
               <select
                 v-model="selectedTopic"
-                class="mt-2 w-full rounded-md border border-border/70 bg-background/60 px-4 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
+                class="mt-2 w-full rounded-md border px-4 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
               >
                 <option class="bg-background text-foreground" value="all">Todos</option>
                 <option class="bg-background text-foreground" value="web">Web</option>
@@ -88,15 +86,15 @@
         </ScrollReveal>
 
         <ScrollReveal as="section" class="mt-8">
-          <p v-if="pending" class="rounded-md border border-border/70 bg-card/60 mt-10 px-4 py-3 text-sm text-muted">Carregando mensagens...</p>
+          <p v-if="pending" class="rounded-md border mt-10 px-4 py-3 text-sm text-muted">Carregando mensagens...</p>
           <p v-else-if="error" class="rounded-md border border-red-500/40 mt-10 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">Não foi possível carregar as mensagens agora.</p>
-          <p v-else-if="!messages.length" class="rounded-md mt-10 border border-border/70 bg-card/60 px-4 py-3 text-sm text-muted">Ainda não há mensagens para o filtro selecionado.</p>
+          <p v-else-if="!messages.length" class="rounded-md mt-10 border px-4 py-3 text-sm text-muted">Ainda não há mensagens para o filtro selecionado.</p>
 
           <div v-else class="grid gap-4">
             <article
               v-for="item in messages"
               :key="item.id"
-              class="tech-frame rounded-md border border-border/70 bg-card/70 p-5 shadow-sm md:p-6 transition hover:-translate-y-1 hover:shadow-lg cursor-pointer"
+              class="tech-frame rounded-md border p-5 shadow-sm md:p-6 transition hover:-translate-y-1 hover:shadow-lg cursor-pointer"
               :class="item.readAt ? 'opacity-75' : 'ring-1 ring-violet-500/20'"
             >
               <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
@@ -106,8 +104,8 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <span class="rounded-sm bg-violet-950/80 px-3 py-1 text-xs font-bold text-violet-200">{{ topicLabel(item.topic) }}</span>
-                  <span class="rounded-sm bg-muted px-3 py-1 text-xs font-semibold text-foreground/90">Origem: {{ item.source }}</span>
-                  <span class="rounded-sm bg-muted px-3 py-1 text-xs font-semibold text-foreground/90">{{ formatDate(item.createdAt) }}</span>
+                  <span class="rounded-sm bg-muted px-3 py-1 text-xs font-semibold">Origem: {{ item.source }}</span>
+                  <span class="rounded-sm bg-muted px-3 py-1 text-xs font-semibold">{{ formatDate(item.createdAt) }}</span>
                   <span v-if="item.readAt" class="rounded-sm bg-emerald-600 px-3 py-1 text-xs font-semibold text-green-800 dark:text-green-400">Lida</span>
                   <span v-else class="rounded-sm bg-red-400/20 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-red-600">Não lida</span>
                 </div>
@@ -160,7 +158,6 @@ const loginLoading = ref(false);
 const loginError = ref("");
 const passwordInputRef = ref<HTMLInputElement | null>(null);
 
-// Token reativo – usado no cabeçalho de autenticação
 const basicToken = ref<string | null>(null);
 
 function getAuthHeaders(): Record<string, string> {
@@ -219,7 +216,6 @@ async function handleLogin(): Promise<void> {
   loginLoading.value = true;
 
   try {
-    // encodeURIComponent evita quebra de caracteres Unicode no btoa
     const rawCredentials = `${loginUser.value}:${loginPassword.value}`;
     const token = btoa(encodeURIComponent(rawCredentials).replace(/%([0-9A-F]{2})/g, (_, p1) => 
       String.fromCharCode(parseInt(p1, 16))
@@ -233,10 +229,8 @@ async function handleLogin(): Promise<void> {
 
     basicToken.value = token;
     authenticated.value = true;
-    // Carrega as mensagens agora com o token de autenticação
     await loadMessages();
   } catch (err: unknown) {
-    // Cast/Asserção de tipo correto do Erro do $fetch (ofetch)
     const fetchError = err as FetchError;
     
     loginError.value = fetchError.statusCode === 401 
@@ -252,7 +246,6 @@ async function handleLogin(): Promise<void> {
 type TopicFilter = "all" | MessageTopic;
 const selectedTopic = ref<TopicFilter>("all");
 
-// Observa mudanças no filtro para recarregar mensagens (apenas se já autenticado)
 watch(selectedTopic, () => {
   if (authenticated.value) loadMessages();
 });
@@ -291,8 +284,6 @@ async function setRead(item: ContactMessage, read: boolean) {
 
 function topicLabel(topic: MessageTopic) { return MESSAGE_TOPIC_LABELS[topic]; }
 function formatDate(value: string) { return new Date(value).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); }
-
-useHead({ title: "vvchagas - Mensagens" });
 </script>
 
 <style scoped>

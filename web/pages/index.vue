@@ -4,7 +4,6 @@
   >
     <NuxtRouteAnnouncer />
 
-    <!-- Acessibilidade -->
     <a
       href="#conteudo"
       class="sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:not-sr-only focus:rounded-md focus:bg-violet-600 focus:px-3 focus:py-2 focus:text-white"
@@ -18,20 +17,16 @@
       id="conteudo"
       class="mx-auto mt-22 w-full max-w-7xl px-4 pb-4 md:px-6"
     >
-      <!-- =========================================================
-           HERO
-      ========================================================== -->
       <section
         id="inicio"
         aria-labelledby="hero-title"
-        class="corner-frame relative isolate min-h-180 overflow-hidden border border-border/70 bg-background pt-8 md:pt-14"
+        class="corner-frame relative isolate min-h-180 overflow-hidden border bg-background pt-8 md:pt-14"
       >
         <div class="pointer-events-none absolute inset-0 hero-wash" />
 
         <div
           class="relative z-10 flex min-h-170 flex-col justify-between p-5 sm:p-10"
         >
-          <!-- Identificação técnica -->
           <header
             class="flex items-start justify-between text-foreground font-mono text-[10px] uppercase tracking-[0.22em]"
           >
@@ -42,9 +37,7 @@
             </span>
           </header>
 
-          <!-- Conteúdo principal (Grid com 2 colunas no Desktop) -->
           <div class="grid items-center gap-10 md:grid-cols-[1.2fr_.8fr]">
-            <!-- Coluna da Esquerda: Apresentação e Estatísticas -->
             <div>
               <p
                 v-motion-reveal
@@ -54,11 +47,11 @@
                 {{ t("hero.eyebrow") }}
               </p>
 
-              <!-- H1 com efeito de escrita (min-h reserva a altura: sem layout shift) -->
               <h1
                 id="hero-title"
                 class="mt-5 min-h-[3.2em] font-mono text-2xl font-black uppercase leading-tight tracking-tight wrap-break-word sm:text-5xl lg:text-4xl"
               >
+                <span class="sr-only">Victor Vasques Chagas (vvchagas)</span>
                 <span
                   v-for="(segment, index) in heroSegments"
                   :key="index"
@@ -67,7 +60,7 @@
                   {{ segment.text }}
                 </span>
 
-                <span class="hero-typing-cursor" aria-hidden="true"> | </span>
+                <span class="hero-typing-cursor" aria-hidden="true" />
               </h1>
 
               <p class="mt-4 max-w-prose text-base leading-relaxed text-muted sm:text-lg">
@@ -93,12 +86,11 @@
                 {{ t("hero.ctaNote") }}
               </p>
 
-              <!-- Estatísticas -->
               <dl v-motion-reveal :delay="230" class="mt-6 grid grid-cols-1 gap-4 pr-10 sm:grid-cols-3">
                 <div
                   v-for="stat in heroStats"
                   :key="stat.label"
-                  class="tech-frame fx-card flex flex-col justify-between border border-border/70 bg-background p-4"
+                  class="tech-frame fx-card flex flex-col justify-between border bg-background p-4"
                 >
                   <div>
                     <dt class="whitespace-nowrap text-sm font-bold text-foreground sm:text-base">
@@ -117,14 +109,12 @@
               </dl>
             </div>
 
-            <!-- Coluna da Direita: Card de Status -->
             <div class="relative flex w-full justify-end">
               <div
                 v-motion-reveal
                 :delay="310"
-                class="corner-frame w-full max-w-lg border border-border/70 bg-background/55 p-5 shadow-sm"
+                class="corner-frame w-full max-w-lg border p-5 shadow-sm"
               >
-                <!-- Status Header -->
                 <div class="flex items-center justify-between gap-4">
                   <div>
                     <p class="text-xs font-semibold text-muted">
@@ -141,7 +131,7 @@
                     :href="waLink(t('contact.whatsappPrefill'))"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm bg-muted/30 px-3 text-xs font-semibold text-foreground/90 transition-all duration-300 hover:bg-muted/50 active:scale-95"
+                    class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm px-3 text-xs font-semibold transition-all duration-300 active:scale-95"
                   >
                     <span
                       aria-hidden="true"
@@ -151,12 +141,11 @@
                   </a>
                 </div>
 
-                <!-- Etapas -->
                 <div class="mt-5 grid gap-3">
                   <div
                     v-for="step in heroSteps"
                     :key="step.title"
-                    class="tech-frame fx-card group rounded-md bg-muted/25 p-4 border border-border/50"
+                    class="tech-frame fx-card group rounded-md p-4 border"
                   >
                     <h3
                       class="flex items-center justify-between gap-3 text-sm font-bold text-foreground sm:text-base"
@@ -181,18 +170,14 @@
             </div>
           </div>
 
-          <!-- Rodapé técnico -->
           <footer
-            class="mt-8 flex justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted/75"
+            class="mt-8 flex justify-between font-mono text-[10px] uppercase tracking-[0.2em]"
           >
             <span>BUILD 2026</span>
           </footer>
         </div>
       </section>
 
-      <!-- =========================================================
-           SERVIÇOS
-      ========================================================== -->
       <section
         id="servicos"
         aria-labelledby="servicos-title"
@@ -213,6 +198,9 @@
             <p class="mt-2 text-muted">
               {{ t("indexSections.servicesDesc") }}
             </p>
+            <NuxtLink to="/servicos" class="mt-3 inline-flex font-semibold text-violet-600 hover:underline">
+              {{ t("indexSections.servicesLink") }}
+            </NuxtLink>
           </div>
         </header>
 
@@ -222,7 +210,7 @@
             :key="service.badge"
             v-motion-reveal
             :delay="index * 100"
-            class="tech-frame fx-card group flex flex-col rounded-md border border-border/60 p-6 shadow-sm"
+            class="tech-frame fx-card group flex flex-col rounded-md border p-6 shadow-sm"
           >
             <div class="flex items-start justify-between gap-4">
               <div>
@@ -235,9 +223,8 @@
                 </p>
               </div>
 
-              <!-- Badge simples/transparente com borda -->
               <span
-                class="badge border border-border/60 bg-muted/40 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground transition-transform duration-300 group-hover:scale-105"
+                class="badge border px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground transition-transform duration-300 group-hover:scale-105"
               >
                 {{ service.badge }}
               </span>
@@ -257,7 +244,7 @@
                   {{ item.icon }}
                 </span>
 
-                <span class="text-foreground/90">{{ t(item.label) }}</span>
+                <span>{{ t(item.label) }}</span>
               </li>
             </ul>
 
@@ -273,10 +260,9 @@
             </div>
           </article>
         </div>
-        <!-- CTA -->
         <div
           v-motion-reveal
-          class="tech-frame fx-card mt-6 rounded-md border border-border/60 bg-card/80 p-5 text-foreground shadow-sm"
+          class="tech-frame fx-card mt-6 rounded-md border p-5 text-foreground shadow-sm"
         >
           <div
             class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
@@ -303,9 +289,6 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           PORTFÓLIO
-      ========================================================== -->
       <section
         id="portfolio"
         aria-labelledby="portfolio-title"
@@ -346,9 +329,6 @@
         />
       </section>
 
-      <!-- =========================================================
-           CONTATO
-      ========================================================== -->
       <section
         id="contato"
         aria-labelledby="contato-title"
@@ -356,10 +336,9 @@
       >
         <div
           v-motion-reveal
-          class="corner-frame border border-border/70 bg-background p-5 shadow-sm sm:p-8 md:p-10"
+          class="corner-frame border bg-background p-5 shadow-sm sm:p-8 md:p-10"
         >
           <div class="grid gap-8 md:grid-cols-2 md:items-start">
-            <!-- Informações -->
             <div>
               <h2
                 id="contato-title"
@@ -371,6 +350,9 @@
               <p class="mt-3 text-muted">
                 {{ t("indexSections.contactDesc") }}
               </p>
+              <NuxtLink to="/contato" class="mt-3 inline-flex font-semibold text-violet-600 hover:underline">
+                {{ t("indexSections.contactLink") }}
+              </NuxtLink>
 
               <ul class="mt-6 space-y-3 text-sm">
                 <li
@@ -380,14 +362,14 @@
                 >
                   <span
                     aria-hidden="true"
-                    class="material-symbols-outlined flex size-10 shrink-0 items-center justify-center rounded-md bg-muted/60"
+                    class="material-symbols-outlined flex size-10 shrink-0 items-center justify-center rounded-md"
                     :class="item.color"
                   >
                     {{ item.icon }}
                   </span>
 
                   <div>
-                    <p class="font-semibold text-foreground/90">
+                    <p class="font-semibold">
                       {{ t(item.label) }}
                     </p>
 
@@ -408,7 +390,6 @@
               </a>
             </div>
 
-            <!-- Formulário -->
             <div class="mt-5">
               <ContactForm />
             </div>
@@ -438,9 +419,68 @@ useSiteSeo({
   description: () => t("hero.description"),
 });
 
-/* =========================================================
-   HERO
-========================================================= */
+const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, "");
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": `${siteUrl}/#person`,
+            name: "Victor Vasques Chagas",
+            alternateName: ["vvchagas", "Victor Chagas"],
+            jobTitle: "Desenvolvedor Full Stack e Técnico de TI",
+            url: siteUrl,
+            image: `${siteUrl}/yu-gi-oh_foto.webp`,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Marília",
+              addressRegion: "SP",
+              addressCountry: "BR",
+            },
+            knowsAbout: [
+              "Vue.js",
+              "Nuxt",
+              "TypeScript",
+              "C#",
+              "PostgreSQL",
+              "Prisma ORM",
+              "Suporte de TI",
+              "Manutenção de Notebooks",
+            ],
+            sameAs: [
+              "https://github.com/vvchagas",
+              "https://www.linkedin.com/in/victor-vasques-chagas",
+              "https://www.instagram.com/techbychagas/",
+            ],
+          },
+          {
+            "@type": "WebSite",
+            "@id": `${siteUrl}/#website`,
+            name: "vvchagas",
+            alternateName: "Victor Vasques Chagas",
+            url: siteUrl,
+            inLanguage: ["pt-BR", "en-US"],
+            author: { "@id": `${siteUrl}/#person` },
+            publisher: { "@id": `${siteUrl}/#person` },
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": `${siteUrl}/#service`,
+            name: "vvchagas — Desenvolvimento Web e Suporte de TI",
+            url: siteUrl,
+            founder: { "@id": `${siteUrl}/#person` },
+            areaServed: "Marília, São Paulo, Brasil",
+            serviceType: ["Desenvolvimento web", "Suporte de TI", "Manutenção de notebooks"],
+          },
+        ],
+      }),
+    },
+  ],
+});
 
 const heroStats = [
   {
@@ -515,7 +555,7 @@ const heroSegments = computed<HeroSegment[]>(() => {
   const segments = [
     {
       text: t("hero.greetingPrefix"),
-      cls: "text-foreground/85 dark:text-foreground/85",
+      cls: "",
     },
     {
       text: t("hero.firstName"),
@@ -552,10 +592,6 @@ const heroSegments = computed<HeroSegment[]>(() => {
 
   return result;
 });
-
-/* =========================================================
-   SERVIÇOS
-========================================================= */
 
 const services = [
   {
@@ -665,10 +701,6 @@ const contactInfo = [
 </script>
 
 <style scoped>
-/* =========================================================
-   BADGES
-========================================================= */
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -679,9 +711,9 @@ const contactInfo = [
   letter-spacing: 0.04em;
 }
 
-/* =========================================================
-   HERO TYPING
-========================================================= */
+.hero-typing-cursor::before {
+  content: "|";
+}
 
 .hero-typing-cursor {
   display: inline-block;
@@ -711,10 +743,6 @@ const contactInfo = [
     animation: none;
   }
 }
-
-/* =========================================================
-   STATUS
-========================================================= */
 
 .bg-green-500 {
   position: relative;

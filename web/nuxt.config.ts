@@ -5,12 +5,10 @@ export default defineNuxtConfig({
 
   css: ['@/assets/css/main.css'],
 
-  // Força o Nuxt a usar a estrutura padrão na raiz em vez da pasta /app
   future: {
     compatibilityVersion: 4
   },
 
-  // Mantém os caminhos explícitos na raiz do projeto
   srcDir: '.',
 
   modules: [
@@ -61,7 +59,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'vvchagas',
-      titleTemplate: '%s | vvchagas',
+      titleTemplate: '%s ㅤ',
       htmlAttrs: { lang: 'pt-BR' },
       meta: [
         { charset: 'utf-8' },
@@ -73,9 +71,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/material-symbols.woff2', crossorigin: '' },
       ],
-      script: [
-        { src: '/_vercel/insights/script.js', defer: true },
-      ],
     }
   },
 
@@ -85,13 +80,11 @@ export default defineNuxtConfig({
     },
   },
 
-  // Configuração global da entidade do site
   site: {
     url: process.env.NUXT_PUBLIC_SITE_URL || 'https://vvchagas.vercel.app',
     name: 'vvchagas',
   },
 
-  // Módulo de Sitemap otimizado sem XSLT e apontado para a Vercel
   sitemap: {
     xsl: false, // Desativa o stylesheet XSLT visual para evitar alertas de deprecante no navegador
     exclude: ['/messages'],

@@ -25,12 +25,12 @@ const EMAIL_PATTERN =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
 const inputBase =
-  "mt-2 w-full rounded-md border bg-background/50 px-4 py-3 text-sm outline-none transition focus:ring-2";
+  "mt-2 w-full rounded-md border px-4 py-3 text-sm outline-none transition focus:ring-2";
 
 const chipBase =
-  "flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-border/70 px-3 text-center text-sm font-semibold transition-colors peer-checked:border-transparent peer-checked:bg-[rgb(var(--fg))] peer-checked:text-[rgb(var(--bg))] peer-focus-visible:ring-2 peer-focus-visible:ring-violet-500/40";
+  "flex min-h-11 cursor-pointer items-center justify-center rounded-md border px-3 text-center text-sm font-semibold transition-colors peer-checked:border-transparent peer-checked:bg-[rgb(var(--fg))] peer-checked:text-[rgb(var(--bg))] peer-focus-visible:ring-2 peer-focus-visible:ring-violet-500/40";
 
-const fieldOk = "border-border/70 focus:border-violet-500/60 focus:ring-violet-500/20";
+const fieldOk = " focus:border-violet-500/60 focus:ring-violet-500/20";
 const fieldBad = "border-red-500/70 focus:border-red-500 focus:ring-red-500/20";
 
 const form = ref({
@@ -101,7 +101,6 @@ async function submit() {
 </script>
 
 <template>
-  <!-- Sucesso: permanece na tela e leva o visitante ao canal mais rápido -->
   <div
     v-if="sent"
     role="status"
@@ -127,7 +126,7 @@ async function submit() {
 
   <form
     v-else
-    class=" form-sucess-card rounded-md border border-border/70 bg-background p-5 shadow-sm sm:p-6 md:p-8"
+    class=" form-sucess-card rounded-md border bg-background p-5 shadow-sm sm:p-6 md:p-8"
     @submit.prevent="submit"
   >
     <div class="flex items-center justify-between gap-4">
@@ -141,7 +140,6 @@ async function submit() {
     </div>
 
     <div class="mt-5 grid gap-4">
-      <!-- Assunto: escolha rápida, sem abrir select -->
       <fieldset class="grid gap-2 sm:grid-cols-3">
         <legend class="mb-2 text-sm font-semibold">
           {{ t("contact.formSubject") }}
@@ -160,7 +158,6 @@ async function submit() {
         </label>
       </fieldset>
 
-      <!-- Nome -->
       <label class="block">
         <span class="text-sm font-semibold">
           {{ t("contact.formName") }}
@@ -177,7 +174,6 @@ async function submit() {
         >
       </label>
 
-      <!-- Como prefere ser contatado -->
       <fieldset class="grid grid-cols-2 gap-2">
         <legend class="mb-2 text-sm font-semibold">
           {{ t("contact.formContactType") }}
@@ -196,7 +192,6 @@ async function submit() {
         </label>
       </fieldset>
 
-      <!-- E-mail -->
       <label v-if="form.contactType === 'email'" class="block">
         <span class="text-sm font-semibold">
           {{ t("contact.formEmail") }}
@@ -225,7 +220,6 @@ async function submit() {
         </p>
       </label>
 
-      <!-- Telefone (DDI + máscara brasileira) -->
       <div v-else class="block">
         <label for="phone-number" class="text-sm font-semibold">
           {{ t("contact.formPhone") }}
@@ -239,7 +233,7 @@ async function submit() {
           <select
             id="phone-ddi"
             v-model="phone.ddi.value"
-            class="w-26 shrink-0 rounded-md border border-border/70 bg-background/50 px-2 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
+            class="w-26 shrink-0 rounded-md border px-2 py-3 text-sm outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20"
           >
             <option
               v-for="country in phone.countries"
@@ -277,7 +271,6 @@ async function submit() {
         </p>
       </div>
 
-      <!-- Mensagem (opcional) -->
       <label class="block">
         <span class="text-sm font-semibold">
           {{ t("contact.formMessage") }}
@@ -312,7 +305,6 @@ async function submit() {
 </template>
 
 <style scoped>
-/* Card de confirmação após envio */
 .form-success-card {
   border: 2px solid transparent;
   background:
@@ -320,11 +312,9 @@ async function submit() {
     linear-gradient(135deg, #6d28d9, #8b5cf6, #c084fc) border-box;
 }
 
-/* Botão Enviar (Paleta roxa do portfólio) */
 .form-gradient-button {
   border: 2px solid transparent;
   background:
-    linear-gradient(rgb(var(--surface)), rgb(var(--surface))) padding-box,
     linear-gradient(90deg, #6d28d9, #8b5cf6, #c084fc, #7c3aed) border-box;
   background-size: 140% 140%;
   background-position: 0% 50%;
@@ -334,7 +324,6 @@ async function submit() {
   background-position: 100% 50%;
 }
 
-/* Botão WhatsApp na tela de sucesso */
 .whatsapp-gradient-button {
   border: 2px solid transparent;
   background:

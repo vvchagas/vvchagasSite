@@ -43,10 +43,10 @@ export const dictionaries = {
       heroPhraseRoles: "Desenvolvedor web, Suporte de TI, manutenção de notebooks",
       greetingBeforeName: "Olá! Eu sou Victor ",
       name: "Chagas",
-      roles: "Desenvolvedor Web, Suporte de TI e Manutenção de Notebooks",
+      roles: "vvchagas — Dev Full Stack & TI",
       location: "Marília · SP",
       eyebrow: "Desenvolvedor Full Stack & Suporte de TI · Marília e região",
-      description: "Crio sites e sistemas sob medida, cuido da TI da sua empresa e conserto notebooks. Me conte o problema e eu respondo com um caminho claro e um orçamento.",
+      description: "Victor Vasques Chagas (vvchagas) cria sites, oferece suporte de TI e faz manutenção de notebooks em Marília com diagnóstico e orçamento claro.",
       ctaPrimary: "Chamar no WhatsApp agora",
       ctaNote: "Orçamento sem compromisso · Online ou presencial",
       cta: "Ver o que eu faço",
@@ -71,9 +71,12 @@ export const dictionaries = {
     },
     about: {
       sectionLabel: "Sobre",
+      seoTitle: "vvchagas | Sobre ",
       heading: "Soluções completas em Web, TI e assistência técnica",
       description:
-        "Meu trabalho é transformar cada necessidade em uma solução útil para o seu dia a dia: com comunicação clara, entrega organizada e suporte de verdade.",
+        "Conheça Victor Vasques Chagas, o vvchagas: desenvolvedor web e técnico de TI em Marília, com soluções claras para sites, suporte e notebooks.",
+      internalLinks: "Veja os",
+      internalLinksAnd: "ou fale diretamente pelo",
       quote:
         "\"Não entrego apenas soluções: devolvo ritmo, confiança e espaço para o que importa.\"",
       webTitle: "1) Desenvolvimento Web",
@@ -117,9 +120,12 @@ export const dictionaries = {
     },
     services: {
       sectionLabel: "Serviços",
+      seoTitle: "vvchagas | Serviços",
       heading: "Soluções completas para evoluir, estabilizar e manter sua presença digital.",
       description:
-        "Atendemos desde a criação de sites e sistemas até suporte técnico e manutenção preventiva. Cada serviço foi pensado para reduzir atrito, aumentar desempenho e garantir continuidade.",
+        "vvchagas oferece desenvolvimento web, suporte de TI e manutenção de notebooks em Marília. Escolha um serviço e receba uma direção técnica clara.",
+      internalLinks: "Precisa de atendimento? Acesse",
+      internalLinksOr: "ou conheça",
       webBadge: "Desenvolvimento Web",
       webTitle: "Sites, landing pages e sistemas sob medida",
       webDesc:
@@ -152,10 +158,12 @@ export const dictionaries = {
       ctaBtnSecondary: "Ver meus projetos",
     },
     contact: {
-      sectionLabel: "Contato",
+      sectionLabel: "vvchagas | Contato",
       heading: "Entre em contato!",
       description:
-        "Escolha o canal de sua preferência para conversarmos sobre seu projeto ou suporte de TI.",
+        "Fale com Victor Vasques Chagas, o vvchagas em Marília, para desenvolvimento web, suporte de TI ou manutenção de notebooks e orçamento claro.",
+      internalLinks: "Antes de enviar, conheça os",
+      internalLinksOr: "ou saiba mais",
       whatsappResponseTitle: "Tempo de resposta",
       whatsappResponseTime: "normalmente em até 10 horas úteis, dependendo do volume de solicitações",
       whatsappResponseDesc:
@@ -241,6 +249,7 @@ export const dictionaries = {
       aboutNotebookItem3: "Performance no uso real",
       servicesTitle: "Serviços",
       servicesDesc: "Escolha o que você precisa agora — a gente monta o plano de ação.",
+      servicesLink: "Conheça todos os serviços de desenvolvimento web e TI",
       servWebTitle: "Desenvolvimento de sites",
       servWebDesc: "Landing pages, portfólios e páginas institucionais.",
       servWebItem1: "Responsivo e semântico",
@@ -280,6 +289,7 @@ export const dictionaries = {
       port2Item3: "Performance",
       contactTitle: "Contato",
       contactDesc: "Me conte o que você precisa. Respondo com um caminho claro e um orçamento.",
+      contactLink: "Fale com Victor Vasques Chagas pelo formulário de contato",
       contactLocLabel: "Atendimento",
       contactLocDesc: "Online e/ou presencial (conforme disponibilidade).",
       contactObjLabel: "Objetivo",
@@ -365,10 +375,10 @@ export const dictionaries = {
       heroPhraseRoles: "Web Developer, IT Support, Laptop Maintenance",
       greetingBeforeName: "Hello! I'm Victor ",
       name: "Chagas",
-      roles: "Web Developer, IT Support and Laptop Maintenance",
+      roles: "vvchagas — Full Stack Dev & IT",
       location: "Marília · SP",
       eyebrow: "Full Stack Developer & IT Support · Marília, Brazil",
-      description: "I build custom websites and systems, look after your company's IT and fix laptops. Tell me the problem and I'll reply with a clear path and a quote.",
+      description: "Victor Vasques Chagas (vvchagas) builds websites, supports IT and maintains laptops in Marília, Brazil, with clear diagnosis and quotes.",
       ctaPrimary: "Chat on WhatsApp now",
       ctaNote: "No-obligation quote · Online or on-site",
       cta: "See what I do",
@@ -393,9 +403,12 @@ export const dictionaries = {
     },
     about: {
       sectionLabel: "About",
+      seoTitle: "vvchagas | About ",
       heading: "Complete solutions in Web, IT and technical assistance",
       description:
-        "My work is to transform each need into a useful solution for your daily life: with clear communication, organized delivery and real support.",
+        "Meet Victor Vasques Chagas, vvchagas: a web developer and IT technician in Marília, Brazil, delivering clear solutions for websites, support and laptops.",
+      internalLinks: "Explore",
+      internalLinksAnd: "or get in touch through",
       quote:
         "\"I don't just deliver solutions: I give back rhythm, confidence and space for what matters.\"",
       webTitle: "1) Web Development",
@@ -439,9 +452,12 @@ export const dictionaries = {
     },
     services: {
       sectionLabel: "Services",
+      seoTitle: "vvchagas | Services",
       heading: "Complete solutions to evolve, stabilize and maintain your digital presence.",
       description:
-        "We serve from creating websites and systems to technical support and preventive maintenance. Each service was designed to reduce friction, increase performance and ensure continuity.",
+        "vvchagas provides web development, IT support and laptop maintenance in Marília, Brazil. Choose a service and receive a clear technical direction.",
+      internalLinks: "Need help? Visit",
+      internalLinksOr: "or learn more in",
       webBadge: "Web Development",
       webTitle: "Custom websites, landing pages and systems",
       webDesc:
@@ -474,9 +490,11 @@ export const dictionaries = {
       ctaBtnSecondary: "See my projects",
     },
     contact: {
-    "sectionLabel": "Direct Channels",
+    "sectionLabel": " vvchagas | Direct Channels",
     "heading": "Get in Touch",
-    "description": "Choose your preferred channel to discuss your project or IT support needs.",
+    "description": "Contact Victor Vasques Chagas, vvchagas in Marília, Brazil, for web development, IT support or laptop maintenance and a clear quote.",
+    "internalLinks": "Before sending, explore",
+    "internalLinksOr": "or learn more",
 
     "whatsappResponseTitle": "Direct Support on WhatsApp",
     "whatsappResponseTime": "Usually within 10 business hours, depending on request volume",
@@ -561,6 +579,7 @@ export const dictionaries = {
       aboutNotebookItem3: "Performance in real use",
       servicesTitle: "Services",
       servicesDesc: "Choose what you need now — we'll put together the action plan.",
+      servicesLink: "Explore all web development and IT services",
       servWebTitle: "Website development",
       servWebDesc: "Landing pages, portfolios and institutional pages.",
       servWebItem1: "Responsive and semantic",
@@ -600,6 +619,7 @@ export const dictionaries = {
       port2Item3: "Performance",
       contactTitle: "Contact",
       contactDesc: "Tell me what you need. I'll reply with a clear path and a quote.",
+      contactLink: "Contact Victor Vasques Chagas through the message form",
       contactLocLabel: "Service",
       contactLocDesc: "Online and/or in-person (subject to availability).",
       contactObjLabel: "Goal",

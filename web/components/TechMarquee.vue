@@ -189,7 +189,6 @@ const techs: Tech[] = [
   },
 ];
 
-// Movimento compartilhado; a cor de cada tecnologia vem de --tech-color.
 const hexFx =
   "group-hover:-translate-y-1 group-hover:scale-[1.03] group-hover:drop-shadow-[0_0_12px_color-mix(in_srgb,var(--tech-color)_65%,transparent)] " +
   "group-focus-visible:-translate-y-1 group-focus-visible:scale-[1.03] group-focus-visible:drop-shadow-[0_0_12px_color-mix(in_srgb,var(--tech-color)_65%,transparent)]";
@@ -236,7 +235,6 @@ const hexFx =
   gap: 1.5rem;
 }
 
-/* MOBILE E TELAS PEQUENAS (GRID MULTI-LINHA) */
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -329,7 +327,6 @@ const hexFx =
   --tech-label: rgb(244 244 245);
 }
 
-/* TELAS MÉDIAS A GRANDES (DESKTOP): LINHA ÚNICA (FILEIRA ÚNICA) */
 @media (min-width: 768px) {
   .tech-grid {
     display: flex;

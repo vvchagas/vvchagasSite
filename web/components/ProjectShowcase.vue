@@ -116,7 +116,7 @@ onUnmounted(() => {
         :key="project.slug"
         v-motion-reveal
         :delay="index * 100"
-        class="tech-frame group relative flex flex-col justify-between overflow-hidden rounded-md border border-border/60 bg-card/70 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[rgb(34_36_39/.5)] hover:bg-[rgb(46_47_49/.1)] hover:shadow-lg"
+        class="tech-frame group relative flex flex-col justify-between overflow-hidden rounded-md border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[rgb(34_36_39/.5)] hover:bg-[rgb(46_47_49/.1)] hover:shadow-lg"
       >
         <div class="relative flex flex-col h-full justify-between">
           <div>
@@ -125,20 +125,22 @@ onUnmounted(() => {
                 <h3 class="text-lg font-extrabold">{{ project.title }}</h3>
                 <p class="mt-2 text-sm text-muted">{{ project.description }}</p>
               </div>
-              <span class="badge border border-border/60 rounded-sm px-2 py-1 text-xs font-bold shrink-0">{{ project.tag }}</span>
+              <span class="badge border rounded-sm px-2 py-1 text-xs font-bold shrink-0">{{ project.tag }}</span>
             </div>
 
-            <div class="mt-4 flex aspect-4/3 items-center justify-center overflow-hidden rounded-md bg-muted/60 ring-1 ring-border/60">
+            <div class="mt-4 flex aspect-4/3 items-center justify-center overflow-hidden rounded-md ring-1">
               <img
                 v-if="project.image"
                 :src="project.image"
-                :alt="project.title"
+                :alt="`Imagem do projeto ${project.title}`"
+                width="640"
+                height="480"
                 class="h-full w-full cursor-pointer object-cover transition-transform duration-300 hover:scale-105"
                 loading="lazy"
                 @click="openLightbox(project.image)"
               >
               <div v-else class="project-illustration relative flex h-16 w-16 items-center justify-center rounded-sm bg-violet-950/80 text-violet-200">
-                <span class="material-symbols-outlined text-2xl">{{ project.icon }}</span>
+                <span aria-hidden="true" class="material-symbols-outlined text-2xl">{{ project.icon }}</span>
               </div>
             </div>
 
@@ -191,7 +193,14 @@ onUnmounted(() => {
             >
               <span aria-hidden="true" class="material-symbols-outlined">close</span>
             </button>
-            <img :src="lightboxImage" :alt="t('portfolio.lightboxAlt')" class="lightbox-image" loading="lazy">
+            <img
+              :src="lightboxImage"
+              :alt="t('portfolio.lightboxAlt')"
+              width="640"
+              height="480"
+              class="lightbox-image"
+              loading="lazy"
+            >
           </div>
         </div>
       </Transition>

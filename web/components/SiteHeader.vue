@@ -5,13 +5,12 @@ import LanguageSwitcher from "./LanguageSwitcher.vue";
 const { t } = useLocale();
 const { lock, unlock } = useScrollLock();
 
-// Link de navegação só com utilitários: cor, sublinhado que cresce (::after) e anel de foco.
 const navLinkBase =
   "relative text-[0.9rem] font-semibold text-[rgb(var(--fg)/0.85)] transition-all duration-300 hover:text-[rgb(var(--fg))] focus-visible:text-[rgb(var(--fg))] " +
   "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:w-0 after:rounded-sm after:bg-violet-400 after:transition-all after:duration-300 hover:after:w-full focus-visible:after:w-full " +
   "focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400";
 const navLink = `${navLinkBase} hover:-translate-y-0.5`;
-const drawerLink = `${navLinkBase} flex items-center gap-3 border-b border-border/40 py-2.5`;
+const drawerLink = `${navLinkBase} flex items-center gap-3 border-b py-2.5`;
 
 type Theme = "light" | "dark";
 
@@ -104,8 +103,6 @@ function toggleDrawer() {
   else openDrawer();
 }
 
-// Ao passar de 900px com o menu aberto, o drawer some por CSS (min-[900px]:hidden), mas o estado
-// e o travamento de scroll (html.scroll-locked + body overflow:hidden) ficariam presos no desktop.
 let desktopQuery: MediaQueryList | undefined;
 function closeOnDesktop(event: MediaQueryListEvent) {
   if (event.matches) closeDrawer();
@@ -126,18 +123,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- Header estático fixo na raiz da aplicação (Sem Teleport) -->
   <header
-    class="site-header fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-header/80"
+    class="site-header fixed inset-x-0 top-0 z-50 border-b"
   >
     <div
       class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6"
     >
-      <!-- Esquerda: Botão Mobile + Logo -->
       <div class="flex items-center gap-3">
         <button
           type="button"
-          class="interactive-border inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border bg-card/80 p-2 text-sm font-semibold text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-400 min-[900px]:hidden transition-all duration-300 active:scale-95"
+          class="interactive-border inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border p-2 text-sm font-semibold text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-violet-400 min-[900px]:hidden transition-all duration-300 active:scale-95"
           :aria-expanded="isMenuOpen"
           aria-controls="menu-mobile"
           :aria-label="isMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')"
@@ -168,7 +163,6 @@ onBeforeUnmount(() => {
         </NuxtLink>
       </div>
 
-      <!-- Centro: Navegação Desktop -->
       <nav
         aria-label="Navegação principal"
         class="hidden items-center gap-4 lg:gap-6 min-[900px]:flex"
@@ -187,13 +181,12 @@ onBeforeUnmount(() => {
         </NuxtLink>
       </nav>
 
-      <!-- Direita: Idioma, Theme Toggle & Botão CTA -->
       <div class="flex items-center gap-2 lg:gap-3">
         <LanguageSwitcher class="hidden sm:inline-flex" />
 
         <button
           type="button"
-          class="theme-toggle interactive-border inline-flex items-center gap-2 rounded-sm border bg-card/60 p-1.5 text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 transition hover:scale-105 active:scale-95"
+          class="theme-toggle interactive-border inline-flex items-center gap-2 rounded-sm border p-1.5 text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 transition hover:scale-105 active:scale-95"
           :aria-label="isDark ? t('nav.toggleLight') : t('nav.toggleDark')"
           @click="toggleTheme"
         >
@@ -242,7 +235,6 @@ onBeforeUnmount(() => {
     </div>
   </header>
 
-  <!-- Teleport mantido EXCLUSIVAMENTE para a sobreposição do Backdrop e Menu Mobile -->
   <Teleport to="body">
     <Transition
       enter-active-class="transition-opacity duration-300"
@@ -267,11 +259,11 @@ onBeforeUnmount(() => {
         v-if="isMenuOpen"
         id="menu-mobile"
         aria-label="Menu mobile"
-        class=" bg-background fixed inset-y-0 left-0 top-0 z-50 flex h-dvh w-full max-w-full flex-col border-r border-border/70 bg-black text-foreground shadow-2xl min-[480px]:w-80 min-[480px]:max-w-xs min-[900px]:hidden"
+        class=" bg-background fixed inset-y-0 left-0 top-0 z-50 flex h-dvh w-full max-w-full flex-col border-r bg-black text-foreground shadow-2xl min-[480px]:w-80 min-[480px]:max-w-xs min-[900px]:hidden"
         @keydown.esc="closeDrawer"
       >
         <div
-          class="relative z-50 flex items-center justify-between border-b border-border/60 px-5 py-4"
+          class="relative z-50 flex items-center justify-between border-b px-5 py-4"
         >
           <NuxtLink
             to="/"
@@ -282,7 +274,7 @@ onBeforeUnmount(() => {
           </NuxtLink>
           <button
             type="button"
-            class="relative z-50 inline-flex size-11 items-center justify-center rounded-sm border border-border/70 bg-background text-foreground hover:text-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition hover:scale-105 active:scale-95"
+            class="relative z-50 inline-flex size-11 items-center justify-center rounded-sm border bg-background text-foreground hover:text-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400 transition hover:scale-105 active:scale-95"
             :aria-label="t('nav.closeMenu')"
             @click="closeDrawer"
           >
@@ -339,7 +331,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div
-          class="mt-4 flex flex-col gap-3 border-t border-border/60 px-5 py-6"
+          class="mt-4 flex flex-col gap-3 border-t px-5 py-6"
         >
           <a
             :href="waLink(t('contact.whatsappPrefill'))"

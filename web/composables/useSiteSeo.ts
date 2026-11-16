@@ -7,7 +7,6 @@ interface SiteSeoOptions {
   noIndex?: boolean
 }
 
-/** Shared page metadata. Canonicals use the configured production origin and route path only. */
 export function useSiteSeo(options: SiteSeoOptions) {
   const route = useRoute()
   const requestUrl = useRequestURL()

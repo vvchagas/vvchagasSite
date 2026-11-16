@@ -1,12 +1,5 @@
 import { computed, onMounted, onUnmounted, ref, watch, type Ref } from "vue";
 
-/**
- * Alterna, em loop infinito, um efeito de máquina de escrever entre
- * uma lista de textos. Cada texto fica "montado" por `holdMs`
- * após ser digitado, depois é apagado letra por letra.
- * Ao apagar completamente, espera `pauseAfterEraseMs` (ex: 1s)
- * antes de começar o próximo.
- */
 export function useTypewriterCycle(
   texts: Ref<string[]> | string[],
   holdMs = 3000,
@@ -42,7 +35,6 @@ export function useTypewriterCycle(
         displayed.value = fullText.slice(0, charIndex);
         timer = setTimeout(typeStep, typeSpeedMs);
       } else {
-        // Texto montado: aguarda holdMs (ex: 3 segundos)
         timer = setTimeout(startErase, holdMs);
       }
     }
@@ -62,7 +54,6 @@ export function useTypewriterCycle(
         displayed.value = fullText.slice(0, charIndex);
         timer = setTimeout(eraseStep, eraseSpeedMs);
       } else {
-        // Texto 100% apagado: pausa de pauseAfterEraseMs (ex: 1 segundo)
         timer = setTimeout(() => {
           if (!isMounted) return;
           activeIndex.value = (activeIndex.value + 1) % Math.max(list.value.length, 1);
@@ -76,7 +67,6 @@ export function useTypewriterCycle(
 
   onMounted(() => {
     isMounted = true;
-    // Pequeno intervalo inicial antes de começar a animação
     timer = setTimeout(() => {
       startCycle();
     }, 400);
@@ -105,4 +95,3 @@ export function useTypewriterCycle(
 }
 
 export default useTypewriterCycle;
-

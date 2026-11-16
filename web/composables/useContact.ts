@@ -13,7 +13,7 @@ export const WHATSAPP_NUMBER = "5514997760049";
 export const CONTACT_EMAIL = "";
 
 const LEGACY_GMAIL_COMPOSE =
-  "https://mail.google.com/mail/u/0/#inbox?compose=CllgCJZXhjGdXcDqqFVrNpsqdnDjmqDsNHZLZBKLWqnWNGkCVZSfTPmBxgsJLDhNQTtmnCbFsFL";
+  "https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcRzDQrxfMwjWLnrWWJhtgDTHJzrbhZLwlCXzpJSXjPsqpjKkdnktMTRBcsPKVZsqNXTpxkdD";
 
 export function waLink(text: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;

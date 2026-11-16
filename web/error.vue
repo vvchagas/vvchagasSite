@@ -60,7 +60,7 @@ function handleRecovery() {
 .error-page {
   --error-ink: #f4f0e8;
   --error-muted: #a8aaa5;
-  --error-accent: #0b4dc7;
+  --error-accent: #920bc7de;
   position: relative;
   display: grid;
   min-height: 100vh;

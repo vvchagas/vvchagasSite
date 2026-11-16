@@ -12,7 +12,7 @@
     <SiteHeader />
 
     <main id="conteudo" class="mt-22 mx-auto w-full max-w-6xl px-4 md:px-6">
-      <section v-motion-reveal class="corner-frame relative isolate mx-auto flex w-full max-w-7xl flex-col gap-10 overflow-hidden border border-border/70 bg-card/80 py-10 sm:py-16">
+      <section v-motion-reveal class="corner-frame relative isolate mx-auto flex w-full max-w-7xl flex-col gap-10 overflow-hidden border py-10 sm:py-16">
         <div class="relative z-10 px-5 sm:px-10">
         <div class="max-w-3xl space-y-4">
           <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.3em] text-foreground">
@@ -32,19 +32,16 @@
             :key="service.id"
             v-motion-reveal
             :delay="cardIndex * 100"
-            class="tech-frame fx-card group rounded-md border border-border/60 bg-card/70 p-6 sm:p-8 shadow-sm flex flex-col justify-between"
+            class="tech-frame fx-card group rounded-md border p-6 sm:p-8 shadow-sm flex flex-col justify-between"
           >
             <div>
-              <!-- Desenhos SVGs nos contornos pedidoss -->
               <div class="relative mb-6 inline-flex h-16 w-16 items-center justify-center rounded-md bg-background text-foreground shadow-inner">
                 <div class="pointer-events-none absolute inset-0 rounded-md blur-xl opacity-0 transition-opacity group-hover:opacity-100"/>
                 
-                <!-- Desenho 1: </> Pulsando no hover -->
                 <svg v-if="service.id === 'web'" class="relative z-10 h-8 w-8 text-violet-400 transition-transform group-hover:scale-110 motion-safe:group-hover:animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
                 </svg>
 
-                <!-- Desenho 2: Boneco com headset e monitor na frente -->
                 <svg v-else-if="service.id === 'it'" class="relative z-10 h-8 w-8 text-violet-400 transition-transform group-hover:-translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                   <rect x="2" y="3" width="20" height="12" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M8 19h8m-4-4v4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -54,7 +51,6 @@
                   <path d="M14 9.5l1.5-.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
 
-                <!-- Desenho 3: Notebook com engrenagem que gira -->
                 <svg v-else-if="service.id === 'notebook'" class="relative z-10 h-8 w-8 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                   <path d="M4 14h16v1.5a2 2 0 01-2 2H6a2 2 0 01-2-2V14z" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M6 14V6a2 2 0 012-2h8a2 2 0 012 2v8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -91,7 +87,7 @@
           </article>
         </div>
 
-        <section v-motion-reveal class="tech-frame fx-card mt-6 rounded-md border border-border/60 bg-card/70 p-6 shadow-sm sm:p-10 relative overflow-hidden">
+        <section v-motion-reveal class="tech-frame fx-card mt-6 rounded-md border p-6 shadow-sm sm:p-10 relative overflow-hidden">
           <div class="absolute -right-20 -top-20 h-64 w-64 rounded-sm blur-3xl pointer-events-none"/>
 
           <div class="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-center relative z-10">
@@ -104,6 +100,12 @@
               </h2>
               <p class="mt-4 max-w-2xl text-base leading-7 text-muted">
                 {{ t('services.ctaDesc') }}
+              </p>
+              <p class="mt-3 text-sm text-muted">
+                {{ t('services.internalLinks') }}
+                <NuxtLink to="/contato" class="font-semibold text-violet-600 hover:underline">{{ t('nav.contact') }}</NuxtLink>
+                {{ t('services.internalLinksOr') }}
+                <NuxtLink to="/sobre" class="font-semibold text-violet-600 hover:underline">{{ t('nav.about') }}</NuxtLink>.
               </p>
             </div>
 
@@ -163,5 +165,5 @@ const servicesList = [
   }
 ];
 
-useSiteSeo({ title: () => t('services.sectionLabel'), description: () => t('services.description') });
+useSiteSeo({ title: () => t('services.seoTitle'), description: () => t('services.description') });
 </script>

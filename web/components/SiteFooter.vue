@@ -8,10 +8,10 @@ const footerLink =
 </script>
 
 <template>
-  <footer class="site-footer border-t border-border/60 bg-footer/60">
+  <footer class="site-footer border-t">
     <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-6">
       <div>
-        <p class="font-extrabold">VVCHAGAS</p>
+        <p class="font-extrabold">Victor Vasques Chagas · vvchagas</p>
         <p class="text-sm text-muted">{{ t('footer.tagline') }}</p>
       </div>
 
