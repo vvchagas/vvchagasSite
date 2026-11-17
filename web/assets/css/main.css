@@ -32,7 +32,7 @@
   --interactive-hover: #111213;
   --site-accent: #9333ea;
   --site-radius: .25rem;
-  --frame-line: rgb(24 24 27 / .85);
+  --frame-line: rgb(124 58 237 / .38);
   --frame-accent: #7c3aed;
   --cta-bg: #7c3aed;
   --cta-fg: #ffffff;
@@ -51,7 +51,7 @@ html.dark {
   --interactive: #70757a;
   --interactive-hover: #44484d;
   --site-accent: #c084fc;
-  --frame-line: rgb(255 255 255 / .15);
+  --frame-line: rgb(192 132 252 / .3);
   --frame-accent: #c084fc;
   --cta-bg: #8b5cf6;
   --cta-fg: #ffffff;
@@ -141,6 +141,10 @@ h1, h2, h3, h4, .font-black, .font-extrabold { font-family: "Manrope", sans-seri
     @apply border-purple-500 hover:border-purple-700 dark:border-purple-600 dark:hover:border-purple-800;
   }
 
+  .badge {
+    @apply border-purple-500/40 bg-violet-950/80 text-violet-200;
+  }
+
   .cta-primary,
   .cta-secondary {
     @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-purple-500 px-6 text-center text-sm font-extrabold transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-lg hover:shadow-purple-500/20 active:translate-y-0 active:scale-95 active:shadow-none hover:border-purple-400;
@@ -204,8 +208,8 @@ html.scroll-locked :is(main, footer) :is(*, *::before, *::after) {
 .site-page input:focus,
 .site-page textarea:focus,
 .site-page select:focus {
-  border-color: rgb(59 130 246 / .7);
-  box-shadow: 0 0 0 4px rgb(59 130 246 / .12);
+  border-color: rgb(168 85 247 / .7);
+  box-shadow: 0 0 0 4px rgb(168 85 247 / .12);
 }
 
 .site-page :is(input:not([type="checkbox"]), textarea, select) {
@@ -228,11 +232,11 @@ input::placeholder, textarea::placeholder { color: rgb(var(--muted) / .8); opaci
 html.dark .stars-bg { background-image: radial-gradient(circle, rgb(255 255 255 / .7) .7px, transparent .8px); }
 
 .dither-pattern {
-  background-image: radial-gradient(rgb(37 99 235 / .22) .8px, transparent .8px);
+  background-image: radial-gradient(rgb(124 58 237 / .22) .8px, transparent .8px);
   background-size: 6px 6px;
   mix-blend-mode: multiply;
 }
-html.dark .dither-pattern { background-image: radial-gradient(rgb(96 165 250 / .4) .8px, transparent .8px); mix-blend-mode: screen; }
+html.dark .dither-pattern { background-image: radial-gradient(rgb(192 132 252 / .4) .8px, transparent .8px); mix-blend-mode: screen; }
 
 button.project-action { width: 100%; border: 0; cursor: pointer; font-family: inherit; text-align: left; }
 

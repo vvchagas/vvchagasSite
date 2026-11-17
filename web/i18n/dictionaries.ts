@@ -123,7 +123,7 @@ export const dictionaries = {
       seoTitle: "vvchagas | Serviços",
       heading: "Soluções completas para evoluir, estabilizar e manter sua presença digital.",
       description:
-        "vvchagas oferece desenvolvimento web, suporte de TI e manutenção de notebooks em Marília. Escolha um serviço e receba uma direção técnica clara.",
+        "Victor Chagas oferece desenvolvimento web, suporte de TI e manutenção de notebooks em Marília. Escolha um serviço e receba uma direção técnica clara.",
       internalLinks: "Precisa de atendimento? Acesse",
       internalLinksOr: "ou conheça",
       webBadge: "Desenvolvimento Web",
@@ -164,7 +164,7 @@ export const dictionaries = {
         "Fale com Victor Vasques Chagas, o vvchagas em Marília, para desenvolvimento web, suporte de TI ou manutenção de notebooks e orçamento claro.",
       internalLinks: "Antes de enviar, conheça os",
       internalLinksOr: "ou saiba mais",
-      whatsappResponseTitle: "Tempo de resposta",
+      whatsappResponseTitle: "Suporte Direto no WhatsApp",
       whatsappResponseTime: "normalmente em até 10 horas úteis, dependendo do volume de solicitações",
       whatsappResponseDesc:
         "Sinta-se à vontade para enviar uma mensagem com sua ideia, dúvida sobre desenvolvimento ou pedido de suporte de TI.",
@@ -173,7 +173,7 @@ export const dictionaries = {
       whatsappPrefillTopic: "Olá, Victor! Vim pelo seu site e quero um orçamento de: ",
       whatsappPrefillSent: "Olá, Victor! Acabei de enviar o formulário no site.",
       emailSubject: "Orçamento pelo site",
-      linkedinResponseTitle: "Tempo de resposta",
+      linkedinResponseTitle: "Contato profissional no LinkedIn",
       linkedinResponseTime: "respota rápida em até 2 horas úteis",
       linkedinResponseDesc:
         "Acompanhe minha trajetória profissional, rede de contatos e propostas para novos projetos full stack.",
@@ -183,7 +183,7 @@ export const dictionaries = {
       instagramResponseDesc:
         "Acompanhe novidades, projetos e conteúdos sobre tecnologia no Instagram.",
       instagramBtn: "Visitar Instagram",
-      emailResponseTitle: "Tempo de resposta",
+      emailResponseTitle: "Contato corporativo por e-mail",
       emailResponseTime: "Retorno em até 24 horas",
       emailResponseDesc:
         "Ideal para envio de escopos detalhados, orçamentos formais de projetos web ou propostas de serviços de TI.",

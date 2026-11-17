@@ -116,7 +116,7 @@ onUnmounted(() => {
         :key="project.slug"
         v-motion-reveal
         :delay="index * 100"
-        class="tech-frame group relative flex flex-col justify-between overflow-hidden rounded-md border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[rgb(34_36_39/.5)] hover:bg-[rgb(46_47_49/.1)] hover:shadow-lg"
+        class="tech-frame group relative flex flex-col justify-between overflow-hidden rounded-md border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/50 hover:bg-violet-600/10 hover:shadow-lg hover:shadow-violet-500/20"
       >
         <div class="relative flex flex-col h-full justify-between">
           <div>

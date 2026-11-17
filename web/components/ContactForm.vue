@@ -126,7 +126,7 @@ async function submit() {
 
   <form
     v-else
-    class=" form-sucess-card rounded-md border bg-background p-5 shadow-sm sm:p-6 md:p-8"
+    class="rounded-md border bg-background p-5 shadow-sm sm:p-6 md:p-8"
     @submit.prevent="submit"
   >
     <div class="flex items-center justify-between gap-4">
@@ -305,12 +305,6 @@ async function submit() {
 </template>
 
 <style scoped>
-.form-success-card {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(rgb(var(--bg)), rgb(var(--bg))) padding-box,
-    linear-gradient(135deg, #6d28d9, #8b5cf6, #c084fc) border-box;
-}
 
 .form-gradient-button {
   border: 2px solid transparent;

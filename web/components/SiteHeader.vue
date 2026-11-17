@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
         v-if="isMenuOpen"
         id="menu-mobile"
         aria-label="Menu mobile"
-        class=" bg-background fixed inset-y-0 left-0 top-0 z-50 flex h-dvh w-full max-w-full flex-col border-r bg-black text-foreground shadow-2xl min-[480px]:w-80 min-[480px]:max-w-xs min-[900px]:hidden"
+        class="fixed inset-y-0 left-0 top-0 z-50 flex h-dvh w-full max-w-full flex-col border-r bg-violet-950/95 text-violet-100 shadow-2xl min-[480px]:w-80 min-[480px]:max-w-xs min-[900px]:hidden"
         @keydown.esc="closeDrawer"
       >
         <div

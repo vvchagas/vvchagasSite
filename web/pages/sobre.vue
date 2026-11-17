@@ -26,7 +26,6 @@
           <p class="text-base leading-7 text-muted sm:text-lg sm:leading-8">
             {{ t('about.description') }}
           </p>
-          <p class="text-sm font-semibold text-foreground">Victor Vasques Chagas — vvchagas, em Marília - SP.</p>
           <p class="text-sm text-muted">
             {{ t('about.internalLinks') }}
             <NuxtLink to="/servicos" class="font-semibold text-violet-600 hover:underline">{{ t('nav.services') }}</NuxtLink>

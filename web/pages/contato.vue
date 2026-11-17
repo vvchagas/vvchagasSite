@@ -83,8 +83,7 @@
             class="tech-frame contact-card contact-card--linkedin mt-8 rounded-md p-5 shadow-sm sm:mt-10 sm:p-8"
           >
             <div
-              class="flex items-center justify-center gap-2 text-blue-600 dark:text-blue-400"
-            >
+              class="flex items-center justify-center gap-2 text-blue-600" >
               <svg
                 viewBox="0 0 24 24"
                 fill="currentColor"

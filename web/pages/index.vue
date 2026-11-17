@@ -350,9 +350,6 @@
               <p class="mt-3 text-muted">
                 {{ t("indexSections.contactDesc") }}
               </p>
-              <NuxtLink to="/contato" class="mt-3 inline-flex font-semibold text-violet-600 hover:underline">
-                {{ t("indexSections.contactLink") }}
-              </NuxtLink>
 
               <ul class="mt-6 space-y-3 text-sm">
                 <li
@@ -517,7 +514,7 @@ const heroSteps = [
     title: "hero.step3Title",
     description: "hero.step3Desc",
     icon: "delivery_truck_speed",
-    color: "text-amber-500",
+    color: "text-violet-400",
   },
 ];
 
@@ -601,12 +598,12 @@ const services = [
     items: [
       {
         icon: "bolt",
-        color: "text-amber-500",
+        color: "text-violet-400",
         label: "indexSections.servWebItem1",
       },
       {
         icon: "palette",
-        color: "text-fuchsia-500",
+        color: "text-violet-400",
         label: "indexSections.servWebItem2",
       },
       {
@@ -645,7 +642,7 @@ const services = [
     items: [
       {
         icon: "construction",
-        color: "text-orange-500",
+        color: "text-violet-400",
         label: "indexSections.servItItem1",
       },
       {
@@ -655,7 +652,7 @@ const services = [
       },
       {
         icon: "build",
-        color: "text-amber-500",
+        color: "text-violet-400",
         label: "indexSections.servItItem3",
       },
     ],
@@ -667,7 +664,7 @@ const services = [
     items: [
       {
         icon: "cleaning_services",
-        color: "text-teal-500",
+        color: "text-violet-400",
         label: "indexSections.servNotebookItem1",
       },
       {
@@ -723,7 +720,7 @@ const contactInfo = [
 }
 
 :global(html.dark .hero-typing-cursor) {
-  color: #60a5fa;
+  color: #c084fc;
 }
 
 @keyframes hero-cursor-blink {
