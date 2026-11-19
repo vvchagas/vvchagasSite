@@ -163,13 +163,13 @@ onUnmounted(() => {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 0.25rem;
-  background: rgb(124 58 237 / 0.12);
-  color: rgb(109 40 217);
+  background: rgb(59 130 246 / 0.12);
+  color: rgb(37 99 235);
   margin-bottom: 1rem;
 }
 :global(html.dark .confirm-modal__icon) {
-  color: rgb(216 180 254);
-  background: rgb(124 58 237 / 0.16);
+  color: rgb(147 197 253);
+  background: rgb(59 130 246 / 0.16);
 }
 .confirm-modal__icon--danger {
   background: rgb(239 68 68 / 0.12);
@@ -223,13 +223,13 @@ onUnmounted(() => {
 }
 
 .confirm-modal__btn--confirm {
-  background: rgb(124 58 237 / 0.12);
-  color: rgb(109 40 217);
-  border-color: rgb(124 58 237 / 0.3);
+  background: rgb(59 130 246 / 0.12);
+  color: rgb(37 99 235);
+  border-color: rgb(59 130 246 / 0.3);
 }
 :global(html.dark .confirm-modal__btn--confirm) {
-  color: rgb(216 180 254);
-  background: rgb(124 58 237 / 0.16);
+  color: rgb(147 197 253);
+  background: rgb(59 130 246 / 0.16);
 }
 
 .confirm-modal__btn--danger {

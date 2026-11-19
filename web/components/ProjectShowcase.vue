@@ -116,7 +116,7 @@ onUnmounted(() => {
         :key="project.slug"
         v-motion-reveal
         :delay="index * 100"
-        class="tech-frame group relative flex flex-col justify-between overflow-hidden rounded-md border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/50 hover:bg-violet-600/10 hover:shadow-lg hover:shadow-violet-500/20"
+        class="tech-frame group relative flex flex-col justify-between overflow-hidden rounded-md border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(167,6,159,0.5)] hover:bg-[rgb(46_47_49/.1)] hover:shadow-lg"
       >
         <div class="relative flex flex-col h-full justify-between">
           <div>
@@ -132,9 +132,7 @@ onUnmounted(() => {
               <img
                 v-if="project.image"
                 :src="project.image"
-                :alt="`Imagem do projeto ${project.title}`"
-                width="640"
-                height="480"
+                :alt="project.title"
                 class="h-full w-full cursor-pointer object-cover transition-transform duration-300 hover:scale-105"
                 loading="lazy"
                 @click="openLightbox(project.image)"
@@ -193,14 +191,7 @@ onUnmounted(() => {
             >
               <span aria-hidden="true" class="material-symbols-outlined">close</span>
             </button>
-            <img
-              :src="lightboxImage"
-              :alt="t('portfolio.lightboxAlt')"
-              width="640"
-              height="480"
-              class="lightbox-image"
-              loading="lazy"
-            >
+            <img :src="lightboxImage" :alt="t('portfolio.lightboxAlt')" class="lightbox-image" loading="lazy">
           </div>
         </div>
       </Transition>

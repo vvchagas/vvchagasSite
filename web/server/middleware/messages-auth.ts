@@ -1,32 +1,14 @@
 import type { H3Event } from "h3";
 import { prisma } from "../utils/prisma";
 import { verifyPassword } from "../utils/password";
+import { checkRateLimit } from "../utils/rateLimit";
+import { getClientIp, logAttempt } from "../utils/accessLog";
 
 // Hash/salt "de mentira" usado só pra manter o tempo de resposta parecido
 // quando o usuário não existe — evita que alguém descubra usuários válidos
 // medindo quanto tempo a resposta demora (timing attack).
 const DUMMY_SALT = "0".repeat(32);
 const DUMMY_HASH = "0".repeat(128);
-
-function getClientIp(event: H3Event) {
-  const forwarded = getHeader(event, "x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
-  return event.node.req.socket.remoteAddress ?? "unknown";
-}
-
-async function logAttempt(params: {
-  ip: string;
-  userAgent: string;
-  username?: string;
-  authorized: boolean;
-  reason: string;
-}) {
-  try {
-    await prisma.deviceAccessLog.create({ data: params });
-  } catch {
-    // Nunca deixa uma falha de log derrubar a autenticação.
-  }
-}
 
 function denyAuth(event: H3Event) {
   setResponseHeader(event, "WWW-Authenticate", 'Basic realm="Mensagens"');
@@ -52,6 +34,16 @@ export default defineEventHandler(async (event) => {
 
   const ip = getClientIp(event);
   const userAgent = getHeader(event, "user-agent") ?? "unknown";
+
+  // Antes de qualquer coisa: 5 falhas em 15 min por IP já bloqueia, com
+  // backoff progressivo. Corta spam de tentativa antes de tocar no scrypt.
+  const rateLimit = await checkRateLimit(ip);
+  if (!rateLimit.allowed) {
+    setResponseHeader(event, "Retry-After", rateLimit.retryAfterSeconds ?? 60);
+    await logAttempt({ ip, userAgent, authorized: false, reason: "rate_limited" });
+    throw createError({ statusCode: 429, statusMessage: "Too Many Requests" });
+  }
+
   const header = getHeader(event, "authorization");
 
   // Tudo que envolve parsear o header ou consultar o banco fica protegido:

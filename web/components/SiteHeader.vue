@@ -5,6 +5,7 @@ import LanguageSwitcher from "./LanguageSwitcher.vue";
 const { t } = useLocale();
 const { lock, unlock } = useScrollLock();
 
+// Link de navegação só com utilitários: cor, sublinhado que cresce (::after) e anel de foco.
 const navLinkBase =
   "relative text-[0.9rem] font-semibold text-[rgb(var(--fg)/0.85)] transition-all duration-300 hover:text-[rgb(var(--fg))] focus-visible:text-[rgb(var(--fg))] " +
   "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:w-0 after:rounded-sm after:bg-violet-400 after:transition-all after:duration-300 hover:after:w-full focus-visible:after:w-full " +
@@ -103,6 +104,8 @@ function toggleDrawer() {
   else openDrawer();
 }
 
+// Ao passar de 900px com o menu aberto, o drawer some por CSS (min-[900px]:hidden), mas o estado
+// e o travamento de scroll (html.scroll-locked + body overflow:hidden) ficariam presos no desktop.
 let desktopQuery: MediaQueryList | undefined;
 function closeOnDesktop(event: MediaQueryListEvent) {
   if (event.matches) closeDrawer();
@@ -123,12 +126,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <!-- Header estático fixo na raiz da aplicação (Sem Teleport) -->
   <header
     class="site-header fixed inset-x-0 top-0 z-50 border-b"
   >
     <div
       class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6"
     >
+      <!-- Esquerda: Botão Mobile + Logo -->
       <div class="flex items-center gap-3">
         <button
           type="button"
@@ -163,6 +168,7 @@ onBeforeUnmount(() => {
         </NuxtLink>
       </div>
 
+      <!-- Centro: Navegação Desktop -->
       <nav
         aria-label="Navegação principal"
         class="hidden items-center gap-4 lg:gap-6 min-[900px]:flex"
@@ -181,6 +187,7 @@ onBeforeUnmount(() => {
         </NuxtLink>
       </nav>
 
+      <!-- Direita: Idioma, Theme Toggle & Botão CTA -->
       <div class="flex items-center gap-2 lg:gap-3">
         <LanguageSwitcher class="hidden sm:inline-flex" />
 
@@ -235,6 +242,7 @@ onBeforeUnmount(() => {
     </div>
   </header>
 
+  <!-- Teleport mantido EXCLUSIVAMENTE para a sobreposição do Backdrop e Menu Mobile -->
   <Teleport to="body">
     <Transition
       enter-active-class="transition-opacity duration-300"
@@ -259,7 +267,7 @@ onBeforeUnmount(() => {
         v-if="isMenuOpen"
         id="menu-mobile"
         aria-label="Menu mobile"
-        class="fixed inset-y-0 left-0 top-0 z-50 flex h-dvh w-full max-w-full flex-col border-r bg-violet-950/95 text-violet-100 shadow-2xl min-[480px]:w-80 min-[480px]:max-w-xs min-[900px]:hidden"
+        class=" bg-background fixed inset-y-0 left-0 top-0 z-50 flex h-dvh w-full max-w-full flex-col border-r bg-black text-foreground shadow-2xl min-[480px]:w-80 min-[480px]:max-w-xs min-[900px]:hidden"
         @keydown.esc="closeDrawer"
       >
         <div

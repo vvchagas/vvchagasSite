@@ -14,7 +14,8 @@
     <main id="conteudo" class="mx-auto w-full max-w-6xl px-3 pt-24 sm:px-5 sm:pt-28 lg:px-8">
       <section
         v-motion-reveal
-        class="corner-frame bg-background text-foreground relative isolate mx-auto w-full max-w-4xl overflow-hidden border py-10 sm:py-16">
+        class="corner-frame bg-background text-foreground relative isolate mx-auto w-full max-w-4xl overflow-hidden border py-10 sm:py-16"
+      >
         <div class="relative z-10 px-5 sm:px-10">
           <div class="mb-8 max-w-2xl space-y-4 sm:mb-10 mx-auto text-center">
             <p
@@ -32,6 +33,7 @@
             </p>
           </div>
 
+          <!-- CARD WHATSAPP -->
           <div
             v-motion-reveal
             :class="cardFx"
@@ -77,13 +79,15 @@
             </a>
           </div>
 
+          <!-- CARD LINKEDIN -->
           <div
             v-motion-reveal
             :class="cardFx"
             class="tech-frame contact-card contact-card--linkedin mt-8 rounded-md p-5 shadow-sm sm:mt-10 sm:p-8"
           >
             <div
-              class="flex items-center justify-center gap-2 text-blue-600" >
+              class="flex items-center justify-center gap-2 text-blue-600 dark:text-blue-400"
+            >
               <svg
                 viewBox="0 0 24 24"
                 fill="currentColor"
@@ -121,6 +125,7 @@
             </a>
           </div>
 
+          <!-- CARD INSTAGRAM -->
           <div
             v-motion-reveal
             :class="cardFx"
@@ -148,6 +153,7 @@
             </a>
           </div>
 
+          <!-- CARD EMAIL -->
           <div
             v-motion-reveal
             :class="cardFx"
@@ -193,6 +199,7 @@
             </a>
           </div>
 
+          <!-- SEÇÃO FORMULÁRIO -->
           <div>
             <h2 class="mt-10 text-base sm:text-lg text-center font-bold">
               {{ t('contact.formIntro') }}
@@ -214,12 +221,6 @@
             </p>
 
             <ContactForm class="mt-5 " :initial-message="initialMessage" />
-            <p class="mt-6 text-center text-sm text-muted">
-              {{ t('contact.internalLinks') }}
-              <NuxtLink to="/servicos" class="font-semibold text-violet-600 hover:underline">{{ t('nav.services') }}</NuxtLink>
-              {{ t('contact.internalLinksOr') }}
-              <NuxtLink to="/sobre" class="font-semibold text-violet-600 hover:underline">{{ t('nav.about') }}</NuxtLink>.
-            </p>
             <div class="h-24 sm:hidden" aria-hidden="true" />
           </div>
         </div>
@@ -249,6 +250,9 @@ const cardFx =
 </script>
 
 <style scoped>
+/* ======================================================
+   CARDS DE CONTATO COM BORDA GRADIENTE + CORNER ACCENT
+====================================================== */
 @layer components {
   .contact-card {
     border: 2px solid transparent;
@@ -263,6 +267,7 @@ const cardFx =
     background-position: 100% 50%;
   }
 
+  /* WHATSAPP */
   .contact-card--whatsapp {
     --contact-accent: 34 197 94;
     --contact-glow: rgb(22 163 74 / .22);
@@ -271,6 +276,7 @@ const cardFx =
     --contact-gradient: linear-gradient(135deg, #128c7e, #25d366, #4ade80);
   }
 
+  /* LINKEDIN */
   .contact-card--linkedin {
     --contact-accent: 10 102 194;
     --contact-glow: rgb(10 102 194 / .22);
@@ -279,6 +285,7 @@ const cardFx =
     --contact-gradient: linear-gradient(135deg, #0a66c2, #0077b5, #00a0dc);
   }
 
+  /* INSTAGRAM */
   .contact-card--instagram {
     --contact-accent: 221 42 123;
     --contact-glow: rgb(221 42 123 / .22);
@@ -287,6 +294,7 @@ const cardFx =
     --contact-gradient: linear-gradient(135deg, #f58529, #dd2a7b 45%, #8134af 72%, #515bd4);
   }
 
+  /* EMAIL (GMAIL) */
   .contact-card--email {
     --contact-accent: 234 67 53;
     --contact-glow: rgb(234 67 53 / .22);
@@ -298,12 +306,16 @@ const cardFx =
   
 }
 
+/* CONTAINERS INTERNOS */
 .contact-inner {
   position: relative;
   border-color: rgb(var(--contact-accent) / .35) !important;
   background-color: rgb(var(--bg) / .72) !important;
 }
 
+/* ======================================================
+   BOTÕES COM BORDA GRADIENTE ANIMADA
+====================================================== */
 .social-gradient-btn {
   border: 2px solid transparent;
   background-size: 140% 140%;

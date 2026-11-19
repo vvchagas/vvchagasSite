@@ -101,12 +101,6 @@
               <p class="mt-4 max-w-2xl text-base leading-7 text-muted">
                 {{ t('services.ctaDesc') }}
               </p>
-              <p class="mt-3 text-sm text-muted">
-                {{ t('services.internalLinks') }}
-                <NuxtLink to="/contato" class="font-semibold text-violet-600 hover:underline">{{ t('nav.contact') }}</NuxtLink>
-                {{ t('services.internalLinksOr') }}
-                <NuxtLink to="/sobre" class="font-semibold text-violet-600 hover:underline">{{ t('nav.about') }}</NuxtLink>.
-              </p>
             </div>
 
             <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">

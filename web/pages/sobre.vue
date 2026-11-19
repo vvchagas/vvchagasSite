@@ -26,12 +26,6 @@
           <p class="text-base leading-7 text-muted sm:text-lg sm:leading-8">
             {{ t('about.description') }}
           </p>
-          <p class="text-sm text-muted">
-            {{ t('about.internalLinks') }}
-            <NuxtLink to="/servicos" class="font-semibold text-violet-600 hover:underline">{{ t('nav.services') }}</NuxtLink>
-            {{ t('about.internalLinksAnd') }}
-            <NuxtLink to="/contato" class="font-semibold text-violet-600 hover:underline">{{ t('nav.contact') }}</NuxtLink>.
-          </p>
         </div>
 
         <div class="tech-frame fx-card mb-6 border p-5 shadow-sm sm:p-6">

@@ -4,6 +4,7 @@
   >
     <NuxtRouteAnnouncer />
 
+    <!-- Acessibilidade -->
     <a
       href="#conteudo"
       class="sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:not-sr-only focus:rounded-md focus:bg-violet-600 focus:px-3 focus:py-2 focus:text-white"
@@ -17,6 +18,9 @@
       id="conteudo"
       class="mx-auto mt-22 w-full max-w-7xl px-4 pb-4 md:px-6"
     >
+      <!-- =========================================================
+           HERO
+      ========================================================== -->
       <section
         id="inicio"
         aria-labelledby="hero-title"
@@ -27,6 +31,7 @@
         <div
           class="relative z-10 flex min-h-170 flex-col justify-between p-5 sm:p-10"
         >
+          <!-- Identificação técnica -->
           <header
             class="flex items-start justify-between text-foreground font-mono text-[10px] uppercase tracking-[0.22em]"
           >
@@ -37,7 +42,9 @@
             </span>
           </header>
 
+          <!-- Conteúdo principal (Grid com 2 colunas no Desktop) -->
           <div class="grid items-center gap-10 md:grid-cols-[1.2fr_.8fr]">
+            <!-- Coluna da Esquerda: Apresentação e Estatísticas -->
             <div>
               <p
                 v-motion-reveal
@@ -47,11 +54,11 @@
                 {{ t("hero.eyebrow") }}
               </p>
 
+              <!-- H1 com efeito de escrita (min-h reserva a altura: sem layout shift) -->
               <h1
                 id="hero-title"
                 class="mt-5 min-h-[3.2em] font-mono text-2xl font-black uppercase leading-tight tracking-tight wrap-break-word sm:text-5xl lg:text-4xl"
               >
-                <span class="sr-only">Victor Vasques Chagas (vvchagas)</span>
                 <span
                   v-for="(segment, index) in heroSegments"
                   :key="index"
@@ -86,6 +93,7 @@
                 {{ t("hero.ctaNote") }}
               </p>
 
+              <!-- Estatísticas -->
               <dl v-motion-reveal :delay="230" class="mt-6 grid grid-cols-1 gap-4 pr-10 sm:grid-cols-3">
                 <div
                   v-for="stat in heroStats"
@@ -109,12 +117,14 @@
               </dl>
             </div>
 
+            <!-- Coluna da Direita: Card de Status -->
             <div class="relative flex w-full justify-end">
               <div
                 v-motion-reveal
                 :delay="310"
                 class="corner-frame w-full max-w-lg border p-5 shadow-sm"
               >
+                <!-- Status Header -->
                 <div class="flex items-center justify-between gap-4">
                   <div>
                     <p class="text-xs font-semibold text-muted">
@@ -141,6 +151,7 @@
                   </a>
                 </div>
 
+                <!-- Etapas -->
                 <div class="mt-5 grid gap-3">
                   <div
                     v-for="step in heroSteps"
@@ -170,6 +181,7 @@
             </div>
           </div>
 
+          <!-- Rodapé técnico -->
           <footer
             class="mt-8 flex justify-between font-mono text-[10px] uppercase tracking-[0.2em]"
           >
@@ -178,6 +190,9 @@
         </div>
       </section>
 
+      <!-- =========================================================
+           SERVIÇOS
+      ========================================================== -->
       <section
         id="servicos"
         aria-labelledby="servicos-title"
@@ -198,9 +213,6 @@
             <p class="mt-2 text-muted">
               {{ t("indexSections.servicesDesc") }}
             </p>
-            <NuxtLink to="/servicos" class="mt-3 inline-flex font-semibold text-violet-600 hover:underline">
-              {{ t("indexSections.servicesLink") }}
-            </NuxtLink>
           </div>
         </header>
 
@@ -223,6 +235,7 @@
                 </p>
               </div>
 
+              <!-- Badge simples/transparente com borda -->
               <span
                 class="badge border px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-foreground transition-transform duration-300 group-hover:scale-105"
               >
@@ -260,6 +273,7 @@
             </div>
           </article>
         </div>
+        <!-- CTA -->
         <div
           v-motion-reveal
           class="tech-frame fx-card mt-6 rounded-md border p-5 text-foreground shadow-sm"
@@ -289,6 +303,9 @@
         </div>
       </section>
 
+      <!-- =========================================================
+           PORTFÓLIO
+      ========================================================== -->
       <section
         id="portfolio"
         aria-labelledby="portfolio-title"
@@ -329,6 +346,9 @@
         />
       </section>
 
+      <!-- =========================================================
+           CONTATO
+      ========================================================== -->
       <section
         id="contato"
         aria-labelledby="contato-title"
@@ -339,6 +359,7 @@
           class="corner-frame border bg-background p-5 shadow-sm sm:p-8 md:p-10"
         >
           <div class="grid gap-8 md:grid-cols-2 md:items-start">
+            <!-- Informações -->
             <div>
               <h2
                 id="contato-title"
@@ -387,6 +408,7 @@
               </a>
             </div>
 
+            <!-- Formulário -->
             <div class="mt-5">
               <ContactForm />
             </div>
@@ -416,6 +438,7 @@ useSiteSeo({
   description: () => t("hero.description"),
 });
 
+// JSON-LD: entidade local (Marília) para buscadores e IA. Fixo em PT, igual ao HTML indexado.
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, "");
 useHead({
   script: [
@@ -424,30 +447,13 @@ useHead({
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
+          { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: "vvchagas", inLanguage: "pt-BR" },
           {
             "@type": "Person",
             "@id": `${siteUrl}/#person`,
-            name: "Victor Vasques Chagas",
-            alternateName: ["vvchagas", "Victor Chagas"],
-            jobTitle: "Desenvolvedor Full Stack e Técnico de TI",
+            name: "Victor Chagas",
+            jobTitle: "Desenvolvedor Web e Suporte de TI",
             url: siteUrl,
-            image: `${siteUrl}/yu-gi-oh_foto.webp`,
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Marília",
-              addressRegion: "SP",
-              addressCountry: "BR",
-            },
-            knowsAbout: [
-              "Vue.js",
-              "Nuxt",
-              "TypeScript",
-              "C#",
-              "PostgreSQL",
-              "Prisma ORM",
-              "Suporte de TI",
-              "Manutenção de Notebooks",
-            ],
             sameAs: [
               "https://github.com/vvchagas",
               "https://www.linkedin.com/in/victor-vasques-chagas",
@@ -455,22 +461,14 @@ useHead({
             ],
           },
           {
-            "@type": "WebSite",
-            "@id": `${siteUrl}/#website`,
-            name: "vvchagas",
-            alternateName: "Victor Vasques Chagas",
-            url: siteUrl,
-            inLanguage: ["pt-BR", "en-US"],
-            author: { "@id": `${siteUrl}/#person` },
-            publisher: { "@id": `${siteUrl}/#person` },
-          },
-          {
             "@type": "ProfessionalService",
             "@id": `${siteUrl}/#service`,
-            name: "vvchagas — Desenvolvimento Web e Suporte de TI",
+            name: "vvchagas",
             url: siteUrl,
+            image: `${siteUrl}/yu-gi-oh_foto.webp`,
+            description: "Sites e sistemas sob medida, suporte de TI para empresas e manutenção de notebooks.",
             founder: { "@id": `${siteUrl}/#person` },
-            areaServed: "Marília, São Paulo, Brasil",
+            areaServed: { "@type": "City", name: "Marília", containedInPlace: { "@type": "AdministrativeArea", name: "São Paulo" } },
             serviceType: ["Desenvolvimento web", "Suporte de TI", "Manutenção de notebooks"],
           },
         ],
@@ -478,6 +476,10 @@ useHead({
     },
   ],
 });
+
+/* =========================================================
+   HERO
+========================================================= */
 
 const heroStats = [
   {
@@ -514,7 +516,7 @@ const heroSteps = [
     title: "hero.step3Title",
     description: "hero.step3Desc",
     icon: "delivery_truck_speed",
-    color: "text-violet-400",
+    color: "text-amber-500",
   },
 ];
 
@@ -590,6 +592,10 @@ const heroSegments = computed<HeroSegment[]>(() => {
   return result;
 });
 
+/* =========================================================
+   SERVIÇOS
+========================================================= */
+
 const services = [
   {
     badge: "WEB",
@@ -598,12 +604,12 @@ const services = [
     items: [
       {
         icon: "bolt",
-        color: "text-violet-400",
+        color: "text-amber-500",
         label: "indexSections.servWebItem1",
       },
       {
         icon: "palette",
-        color: "text-violet-400",
+        color: "text-fuchsia-500",
         label: "indexSections.servWebItem2",
       },
       {
@@ -642,7 +648,7 @@ const services = [
     items: [
       {
         icon: "construction",
-        color: "text-violet-400",
+        color: "text-orange-500",
         label: "indexSections.servItItem1",
       },
       {
@@ -652,7 +658,7 @@ const services = [
       },
       {
         icon: "build",
-        color: "text-violet-400",
+        color: "text-amber-500",
         label: "indexSections.servItItem3",
       },
     ],
@@ -664,7 +670,7 @@ const services = [
     items: [
       {
         icon: "cleaning_services",
-        color: "text-violet-400",
+        color: "text-teal-500",
         label: "indexSections.servNotebookItem1",
       },
       {
@@ -698,6 +704,10 @@ const contactInfo = [
 </script>
 
 <style scoped>
+/* =========================================================
+   BADGES
+========================================================= */
+
 .badge {
   display: inline-flex;
   align-items: center;
@@ -708,6 +718,11 @@ const contactInfo = [
   letter-spacing: 0.04em;
 }
 
+/* =========================================================
+   HERO TYPING
+========================================================= */
+
+/* Cursor via CSS: o "|" não entra no texto do <h1> lido por buscadores. */
 .hero-typing-cursor::before {
   content: "|";
 }
@@ -720,7 +735,7 @@ const contactInfo = [
 }
 
 :global(html.dark .hero-typing-cursor) {
-  color: #c084fc;
+  color: #60a5fa;
 }
 
 @keyframes hero-cursor-blink {
@@ -740,6 +755,10 @@ const contactInfo = [
     animation: none;
   }
 }
+
+/* =========================================================
+   STATUS
+========================================================= */
 
 .bg-green-500 {
   position: relative;

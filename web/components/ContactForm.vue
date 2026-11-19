@@ -101,6 +101,7 @@ async function submit() {
 </script>
 
 <template>
+  <!-- Sucesso: permanece na tela e leva o visitante ao canal mais rápido -->
   <div
     v-if="sent"
     role="status"
@@ -126,7 +127,7 @@ async function submit() {
 
   <form
     v-else
-    class="rounded-md border bg-background p-5 shadow-sm sm:p-6 md:p-8"
+    class=" form-sucess-card rounded-md border bg-background p-5 shadow-sm sm:p-6 md:p-8"
     @submit.prevent="submit"
   >
     <div class="flex items-center justify-between gap-4">
@@ -140,6 +141,7 @@ async function submit() {
     </div>
 
     <div class="mt-5 grid gap-4">
+      <!-- Assunto: escolha rápida, sem abrir select -->
       <fieldset class="grid gap-2 sm:grid-cols-3">
         <legend class="mb-2 text-sm font-semibold">
           {{ t("contact.formSubject") }}
@@ -158,6 +160,7 @@ async function submit() {
         </label>
       </fieldset>
 
+      <!-- Nome -->
       <label class="block">
         <span class="text-sm font-semibold">
           {{ t("contact.formName") }}
@@ -174,6 +177,7 @@ async function submit() {
         >
       </label>
 
+      <!-- Como prefere ser contatado -->
       <fieldset class="grid grid-cols-2 gap-2">
         <legend class="mb-2 text-sm font-semibold">
           {{ t("contact.formContactType") }}
@@ -192,6 +196,7 @@ async function submit() {
         </label>
       </fieldset>
 
+      <!-- E-mail -->
       <label v-if="form.contactType === 'email'" class="block">
         <span class="text-sm font-semibold">
           {{ t("contact.formEmail") }}
@@ -220,6 +225,7 @@ async function submit() {
         </p>
       </label>
 
+      <!-- Telefone (DDI + máscara brasileira) -->
       <div v-else class="block">
         <label for="phone-number" class="text-sm font-semibold">
           {{ t("contact.formPhone") }}
@@ -271,6 +277,7 @@ async function submit() {
         </p>
       </div>
 
+      <!-- Mensagem (opcional) -->
       <label class="block">
         <span class="text-sm font-semibold">
           {{ t("contact.formMessage") }}
@@ -305,10 +312,19 @@ async function submit() {
 </template>
 
 <style scoped>
+/* Card de confirmação após envio */
+.form-success-card {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(rgb(var(--bg)), rgb(var(--bg))) padding-box,
+    linear-gradient(135deg, #6d28d9, #8b5cf6, #c084fc) border-box;
+}
 
+/* Botão Enviar (Paleta roxa do portfólio) */
 .form-gradient-button {
   border: 2px solid transparent;
   background:
+    linear-gradient(rgb(var(--surface)), rgb(var(--surface))) padding-box,
     linear-gradient(90deg, #6d28d9, #8b5cf6, #c084fc, #7c3aed) border-box;
   background-size: 140% 140%;
   background-position: 0% 50%;
@@ -318,6 +334,7 @@ async function submit() {
   background-position: 100% 50%;
 }
 
+/* Botão WhatsApp na tela de sucesso */
 .whatsapp-gradient-button {
   border: 2px solid transparent;
   background:
