@@ -439,7 +439,7 @@ useSiteSeo({
 });
 
 // JSON-LD: entidade local (Marília) para buscadores e IA. Fixo em PT, igual ao HTML indexado.
-const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/$/, "");
+const siteUrl = String(useRuntimeConfig().public.siteUrl || "https://www.vvchagas.com.br").replace(/\/+$/, "");
 useHead({
   script: [
     {

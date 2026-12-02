@@ -9,15 +9,15 @@ interface SiteSeoOptions {
 
 export function useSiteSeo(options: SiteSeoOptions) {
   const route = useRoute()
-  const requestUrl = useRequestURL()
   const config = useRuntimeConfig()
   const { locale } = useLocale()
   const configuredOrigin = String(config.public.siteUrl || '').trim()
-  const origin = configuredOrigin || requestUrl.origin
+  const origin = configuredOrigin || 'https://www.vvchagas.com.br'
   const title = computed(() => toValue(options.title))
   const description = computed(() => toValue(options.description))
-  const canonical = computed(() => new URL(route.path, `${origin.replace(/\/$/, '')}/`).toString())
-  const image = computed(() => new URL(options.image ? toValue(options.image) : '/yu-gi-oh_foto.webp', `${origin.replace(/\/$/, '')}/`).toString())
+  const baseUrl = `${origin.replace(/\/+$/, '')}/`
+  const canonical = computed(() => new URL(route.path, baseUrl).toString())
+  const image = computed(() => new URL(options.image ? toValue(options.image) : '/yu-gi-oh_foto.webp', baseUrl).toString())
   const pageTitle = computed(() => `${title.value} | vvchagas`)
 
   useSeoMeta({
